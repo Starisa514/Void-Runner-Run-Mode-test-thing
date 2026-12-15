@@ -14,10 +14,7 @@
         // isPaused: when true the game sim stops updating
         // currentLevel / lastCheckpoint: progression tracking
         // deathCount: player deaths shown on UI
-        // cheatsUsed: toggles high-score saving checks
-        // shake: camera shake amount for effects
-        // winParticles: victory particle effect storage
-        // flashAlpha: white flash overlay timer for checkpoints
+
         let audioCtx,
           masterVol = 0.5,
           musicVol = 0.5,
