@@ -14,7 +14,10 @@
         // isPaused: when true the game sim stops updating
         // currentLevel / lastCheckpoint: progression tracking
         // deathCount: player deaths shown on UI
-
+        // cheatsUsed: toggles high-score saving checks
+        // shake: camera shake amount for effects
+        // winParticles: victory particle effect storage
+        // flashAlpha: white flash overlay timer for checkpoints
         let audioCtx,
           masterVol = 0.5,
           musicVol = 0.5,
@@ -138,6 +141,7 @@
           jungle: "#86cd71",
           neonrailyard: "#9dfbff",
           crystalcavern: "#a7eaff",
+          volcano: "#ff6600",
           clockworkskyforge: "#f4c27a",
           classicrevamped: "#7fcf7f",
           magma: "#ff8a4f",
@@ -163,6 +167,7 @@
           pirate: ["#5d8caf", "#1f4f77"],
           jungle: ["#17502a", "#11351d"],
           neonrailyard: ["#061123", "#0d1f3a"],
+           volcano: ["#ff0303", "#ff9900"],
           crystalcavern: ["#101935", "#0a1228"],
           clockworkskyforge: ["#3b2414", "#21140c"],
           classicrevamped: ["#04140e", "#041008"],
@@ -8825,7 +8830,27 @@
             ctx.fill();
             ctx.stroke();
             ctx.restore();
-          } else if (goalTheme === "easter") {
+          } else if (goalTheme === "volcano") {
+            ctx.save();
+            ctx.translate(gx + gw / 2, gy + gh / 2);
+            const pulse = 0.7 + Math.sin(frameCount * 0.18) * 0.2;
+            ctx.rotate(frameCount * 0.09);
+            ctx.fillStyle = `rgba(255, 187, 98,${0.35 + pulse * 0.2})`;
+            ctx.strokeStyle = "#ff0000";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -gh * 0.55);
+            ctx.lineTo(gw * 0.45, -gh * 0.1);
+            ctx.lineTo(gw * 0.75, gh * 0.1);
+            ctx.lineTo(0, gh * 0.55);
+            ctx.lineTo(-gw * 0.45, gh * 0.1);
+            ctx.lineTo(-gw * 0.75, -gh * 0.1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+          else if (goalTheme === "easter") {
             ctx.save();
             ctx.translate(gx + gw / 2, gy + gh / 2);
             const bob = Math.sin(frameCount * 0.08) * 2;
