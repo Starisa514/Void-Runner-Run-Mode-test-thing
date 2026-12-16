@@ -1,3 +1,9 @@
+This is the original tutorial on how to modify the game, use the original for that ig..
+
+
+
+
+
 # Learn to Code Void Runner
 
 This guide is a route through the **game itself**: how the browser loads it, how a level runs, where its visuals and data live, and how to build a new theme and gameplay feature. It deliberately does not teach Firebase Hosting or deployment.
