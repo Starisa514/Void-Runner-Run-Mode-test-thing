@@ -4,9 +4,9 @@
   const chapters = [
     {
       label: "Chapter 1",
-      title: "Into The Rift",
+      title: "Passive Perils",
       description:
-        "A strange force is tearing the void apart. Enter the rift and find the source.",
+        "A new otherworldy force has appeared and has left a gash in the void, opening distant worlds. Enter its realm and stop the source.",
       playable: false,
       buttonText: "Coming Soon",
       loadingText: "Coming Soon",
